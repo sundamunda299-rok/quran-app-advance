@@ -21,6 +21,11 @@ public final class HadithHindiCheck {
         require(row.paired(linked.get(0), false).equals(java.util.List.of(source)));
     }
 
+    private static void expectMeaning(HadithHindi row, int position, String meaning) {
+        var linked = row.paired(row.source.get(position - 1), true);
+        require(row.meaning(linked).equals(meaning));
+    }
+
     private static void reject(HadithHindiPack pack, byte[] bytes) throws Exception {
         try {
             pack.install(new ByteArrayInputStream(bytes));
@@ -43,6 +48,7 @@ public final class HadithHindiCheck {
         }
         for (int n = 0; n < supported.length; n++)
             require(HadithHindiPack.supports(HadithHindi.PREFIX + n) == supported[n]);
+        for (int n = 5000; n <= 6000; n++) require(supported[n]);
         require(!HadithHindiPack.supports(HadithHindi.PREFIX + "05000"));
         require(!HadithHindiPack.supports(HadithHindi.PREFIX + "03000"));
         require(!HadithHindiPack.supports(HadithHindi.PREFIX + "02001"));
@@ -300,6 +306,34 @@ public final class HadithHindiCheck {
                     if (n == 5900) {
                         expect(row, 55, "मेरा दिल");
                         expect(row, 60, "मेरे दिल को");
+                    }
+                    // The same Arabic spelling can be a name, a common noun or an adjective.
+                    if (n == 5080) expectMeaning(row, 2, "सदक़ा ने");
+                    if (n == 5255) {
+                        expectMeaning(row, 80, "साम का मतलब मौत है");
+                        expectMeaning(row, 83, "साम का मतलब मौत है");
+                    }
+                    if (n == 5633) expectMeaning(row, 20, "तरीक़ा");
+                    if (n == 5914) expectMeaning(row, 34, "आख़िरी");
+                    if (n == 5924) {
+                        for (int pos : new int[]{48, 57, 61}) expect(row, pos, "सौ");
+                    }
+                    if (n == 5956) expect(row, 35, "पेट");
+                    if (n == 5957) expect(row, 38, "आँख");
+                    if (n == 5959) expect(row, 43, "उसका मुँह");
+                    if (n == 5971) {
+                        for (int pos : new int[]{259, 268, 275}) expect(row, pos, "जी भर जाता");
+                        for (int pos : new int[]{323, 328}) expect(row, pos, "पियो");
+                    }
+                    if (n == 5994) {
+                        expect(row, 38, "वह अच्छी बात");
+                        expect(row, 40, "चुप रहे");
+                        expect(row, 49, "अपने पड़ोसी को");
+                        expect(row, 57, "अपने मेहमान की");
+                    }
+                    if (n == 5997) {
+                        expect(row, 38, "ख़ुशी");
+                        expect(row, 53, "नाराज़गी");
                     }
                     if (n == 6000) {
                         expect(row, 54, "नहीं");

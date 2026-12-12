@@ -266,6 +266,31 @@ public class HadithHindiTapTest {
                         checkTap(row, source, reader, footer, 55, "मेरा दिल");
                         checkTap(row, source, reader, footer, 60, "मेरे दिल को");
                     }
+                    case 5080 -> checkTap(row, source, reader, footer, 2, "सदक़ा ने");
+                    case 5255 -> checkTap(row, source, reader, footer, 80, "साम का मतलब मौत है");
+                    case 5633 -> checkTap(row, source, reader, footer, 20, "तरीक़ा");
+                    case 5914 -> checkTap(row, source, reader, footer, 34, "आख़िरी");
+                    case 5924 -> {
+                        for (int pos : new int[]{48, 57, 61})
+                            checkTap(row, source, reader, footer, pos, "सौ");
+                    }
+                    case 5956 -> checkTap(row, source, reader, footer, 35, "पेट");
+                    case 5957 -> checkTap(row, source, reader, footer, 38, "आँख");
+                    case 5959 -> checkTap(row, source, reader, footer, 43, "उसका मुँह");
+                    case 5971 -> {
+                        for (int pos : new int[]{259, 268, 275})
+                            checkTap(row, source, reader, footer, pos, "जी भर जाता");
+                        for (int pos : new int[]{323, 328})
+                            checkTap(row, source, reader, footer, pos, "पियो");
+                    }
+                    case 5994 -> {
+                        checkTap(row, source, reader, footer, 49, "अपने पड़ोसी को");
+                        checkTap(row, source, reader, footer, 57, "अपने मेहमान की");
+                    }
+                    case 5997 -> {
+                        checkTap(row, source, reader, footer, 38, "ख़ुशी");
+                        checkTap(row, source, reader, footer, 53, "नाराज़गी");
+                    }
                     case 6000 -> checkTap(row, source, reader, footer, 109, "तेरे डर ने");
                     case 4000 -> {
                         for (int index : new int[]{65, 82, 100})
