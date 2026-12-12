@@ -16,13 +16,16 @@ language. Tap the selected word again to hide or show the strip without moving t
 Long press still selects text for copying.
 
 The original volume covers 1–2,000 in this edition. The existing download for
-that volume still works. The other volumes cover 4,000–7,008. Readings 4,000, 5,000 and 6,000
+that volume still works. A second download covers 2,001–3,000 and links 77,422 Arabic
+words to 80,967 Hindi fragments.
+The other volumes cover 4,000–7,008. Readings 4,000, 5,000 and 6,000
 are separate downloads so adjacent volumes can be updated independently.
 Numbering can vary across editions. Other records keep their existing Arabic reader.
 
 | Bukhari number | Editable data |
 | --- | --- |
 | 1–2,000 | [Original volume](../data/hadith/easy-hi/bukhari-v1.jsonl) |
+| 2,001–3,000 | [1,000 readings](../data/hadith/easy-hi/bukhari-v1-2001.jsonl) |
 | 4,000 | [Single reading](../data/hadith/easy-hi/bukhari-v1-4000.jsonl) |
 | 4,001–4,999 | [999 readings](../data/hadith/easy-hi/bukhari-v1-4001.jsonl) |
 | 5,000 | [Single reading](../data/hadith/easy-hi/bukhari-v1-5000.jsonl) |
@@ -75,6 +78,16 @@ Keep the pack outside app assets and the SQLite evidence database. After editing
 commit it first and use that data commit, byte count, digest, and record count in
 `HadithHindiPack.java`. Keep the pinned commit reachable.
 
+## Notes for bilingual review
+
+Use the source text for each number when comparing similar reports. In particular,
+check the reading of **عملت** in 2,101 and **حرقه** in 2,722 against the edition.
+In 2,170 one report breaks off before a second chain begins. In 2,725 the final
+report breaks off mid-sentence. The Hindi preserves both breaks.
+Review the historical insult in 2,529 and the indirect speech in 2,708–2,709 in context.
+In 2,825 the tap note records an alternative interrogative reading of **هجر**.
+In 2,932 the source explicitly has **أهجر** and the Hindi uses a question.
+
 ## Verification
 
 Build the Android debug variant. Use the same local JAR directory as the host search tests.
@@ -99,11 +112,11 @@ mvn -f "$TEST_DIR/pom.xml" -Dtest=HadithHindiTapTest -Daaris.hadithFixture="$TES
 ```
 
 The fixture test lays out each reading in Android API 35 at 260, 340 or 480 pixels
-in rotation. It checks all three widths for records 5,000–7,008.
+in rotation. It checks all three widths for records 2,001–3,000 and 5,000–7,008.
 It checks the center of each word against the reader's
 hit test, including wrapped continuations. Full touch events are exercised on a repeated
 word example and on records 1, 358, 1,000, 1,001, 1,002, 1,013, 1,014, 1,017,
-1,018, 1,102, 1,483, 1,607, 2,000 and selected records across 4,000–7,008.
+1,018, 1,102, 1,483, 1,607, 2,000 and selected records across 2,001–3,000 and 4,000–7,008.
 These taps check the selected ranges in both scripts as well as the meaning strip.
 Without the fixture only the example runs.
 
@@ -126,6 +139,12 @@ The tests distinguish the narrator **सदक़ा** in 1,017 from charity in 
 both mentions of **ज़ुबैर** in 1,483. In 1,607 each of the three **لا حرج** responses must
 select its own **कोई हरज नहीं**. In 2,000 the mention of **मुलामसा** and its definition
 have separate links even though they share a gloss.
+
+In 2,178 the negations in the two clauses have separate links. In 2,605 **सदक़ा**
+is the narrator's name and in 2,661 it means charity. The tests check all seven
+repeated replies **जिब्रील** in 2,968, the five mentions of **मैंने नमाज़ पढ़ी** in
+2,982, both **मुझे चादर ओढ़ा दो** requests in 2,999 and both references to
+**दज्जाल** in 3,000, including the last Arabic word.
 
 In 5,565, 5,570, 5,786, 5,916 and 5,922, **أَوَلَمْ** introduces a question.
 The tests distinguish these eight occurrences from the wedding meal instruction

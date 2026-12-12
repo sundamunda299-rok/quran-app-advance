@@ -199,7 +199,8 @@ public class HadithHindiTapTest {
                         new ScrollView(context), new Appearance(), false);
                 int[] widths = {260, 340, 480};
                 int firstWidth = n % widths.length;
-                int layouts = n >= 5000 ? widths.length : 1;
+                boolean allWidths = (n >= 2001 && n <= 3000) || n >= 5000;
+                int layouts = allWidths ? widths.length : 1;
                 for (int i = 0; i < layouts; i++) {
                     int width = widths[(firstWidth + i) % widths.length];
                     measure(source, width);
@@ -248,6 +249,65 @@ public class HadithHindiTapTest {
                 if (n == 2000) {
                     checkTap(row, source, reader, footer, 51, "छू लेने");
                     checkTap(row, source, reader, footer, 52, "छू लेने");
+                }
+                // Repeated identical words must move the painted range, even if the
+                // footer has the same text. Check every occurrence in both directions.
+                if (n == 2127 || n == 2150 || n == 2467 || n == 2529 || n == 2562) {
+                    int[] positions = n == 2127 ? new int[]{35, 59, 86}
+                            : n == 2150 ? new int[]{55, 82}
+                            : n == 2467 ? new int[]{19, 1229, 1231, 1238, 1258}
+                            : n == 2529 ? new int[]{1425, 1527, 1822, 1851}
+                            : new int[]{58, 75};
+                    for (int pos : positions) {
+                        HadithHindi.Span word = row.source.get(pos - 1);
+                        List<HadithHindi.Span> pair = row.paired(word, true);
+                        tap(source, word);
+                        assertEquals(pair, ReflectionHelpers.getField(reader, "active"));
+                        tap(reader.hindi, pair.get(0));
+                        int[] ranges = ReflectionHelpers.getField(source, "translationRanges");
+                        assertArrayEquals(new int[]{word.start, word.end}, ranges);
+                    }
+                }
+                if (n == 2002) checkTap(row, source, reader, footer, 32, "छूते");
+                if (n == 2178) {
+                    checkTap(row, source, reader, footer, 48, "नहीं");
+                    checkTap(row, source, reader, footer, 53, "न होती");
+                }
+                if (n == 2373 || n == 2376) {
+                    checkTap(row, source, reader, footer, 61, "रसूल");
+                    checkTap(row, source, reader, footer, 62, "अल्लाह के");
+                }
+                if (n == 2443) checkTap(row, source, reader, footer, 109, "मेरे घर");
+                if (n == 2875) checkTap(row, source, reader, footer, 23, "की ओर");
+                if (n == 2605) checkTap(row, source, reader, footer, 2, "सुनाने वाले का नाम");
+                if (n == 2643) checkTap(row, source, reader, footer, 13, "उबय्य");
+                if (n == 2934) {
+                    checkTap(row, source, reader, footer, 71, "रहमत भेजे");
+                    checkTap(row, source, reader, footer, 74, "और सलामती दे");
+                }
+                if (n == 2968) {
+                    for (int pos : new int[]{95, 131, 165, 201, 237, 274, 330}) {
+                        checkTap(row, source, reader, footer, pos, "जिब्रील");
+                    }
+                }
+                if (n == 2982) {
+                    for (int pos : new int[]{61, 64, 67, 70, 73}) {
+                        checkTap(row, source, reader, footer, pos, "मैंने नमाज़ पढ़ी");
+                        checkTap(row, source, reader, footer, pos + 1, "उनके साथ");
+                    }
+                }
+                if (n == 2999) {
+                    checkTap(row, source, reader, footer, 71, "मुझे चादर ओढ़ा दो");
+                    checkTap(row, source, reader, footer, 72, "मुझे चादर ओढ़ा दो");
+                }
+                if (n == 3000) {
+                    checkTap(row, source, reader, footer, 72, "और दज्जाल को");
+                    checkTap(row, source, reader, footer, 98, "दज्जाल");
+                }
+                if (n == 2844) {
+                    for (int position : new int[]{52, 69, 84, 101}) {
+                        checkTap(row, source, reader, footer, position, "मेरी मदद कीजिए");
+                    }
                 }
                 switch (n) {
                     case 5000 -> {
