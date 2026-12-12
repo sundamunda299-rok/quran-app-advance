@@ -23,7 +23,14 @@ public final class QuranApp extends Application {
     final ExecutorService io=worker("io");
     final ExecutorService searchWorker=worker("hadith-search");
     final ExecutorService hindiHadithWorker=worker("hadith-hindi");
-    HadithHindiPack hindiHadith;
+    private final java.util.Map<HadithHindiPack.Volume, HadithHindiPack> hindiPacks =
+            new java.util.HashMap<>();
+
+    HadithHindiPack hindiPack(String recordId) {
+        HadithHindiPack result = hindiPacks.get(HadithHindiPack.volumeFor(HadithHindi.number(recordId)));
+        if (result == null) throw new IllegalArgumentException("Unsupported Hindi record");
+        return result;
+    }
     final ExecutorService hadithBrowseWorker=worker("hadith-browse");
     final ExecutorService quranSearchWorker=worker("quran-search");
     // Metadata and exact references must remain available while either full-text index is busy.
@@ -143,7 +150,9 @@ public final class QuranApp extends Application {
     }
     @Override public void onCreate(){
         super.onCreate();
-        hindiHadith=new HadithHindiPack(getNoBackupFilesDir());
+        for (HadithHindiPack.Volume volume : HadithHindiPack.VOLUMES) {
+            hindiPacks.put(volume, new HadithHindiPack(getNoBackupFilesDir(), volume));
+        }
         Glass.apply(Appearance.load(this));recitationDownloads=new RecitationDownloads(this);
         recitationDownloadWorker.execute(recitationDownloads::cleanupLegacyCache);
         AmbientSettings.processStarted(this);

@@ -35,12 +35,13 @@ def main():
                         '-d', tmp, *sources], cwd=ROOT, check=True)
         subprocess.run(['java', '-cp', ':'.join([tmp, *jars]), 'com.aaris.quran.HadithHindiCheck',
                         cache, *(['--download'] if args.download else [])], cwd=ROOT, check=True)
-    pack = (ROOT / 'data/hadith/easy-hi/bukhari-v1.jsonl').read_bytes()
+    packs = [path.read_bytes() for path in sorted((ROOT / 'data/hadith/easy-hi').glob('bukhari-v1*.jsonl'))]
     if args.tap_fixture:
         db = ROOT / 'app/src/main/assets/hadith.sqlite'
         with sqlite3.connect(db.as_uri() + '?mode=ro', uri=True) as connection, \
                 args.tap_fixture.open('w', encoding='utf-8') as fixture:
-            for n, line in enumerate(pack.decode('utf-8').splitlines(), 1):
+            for line in (line for pack in packs for line in pack.decode('utf-8').splitlines()):
+                n = json.loads(line)[0]
                 key = f'H:bukhari:open-hadith-data-1515f6cba21e:0:{n}'
                 ar, = connection.execute('SELECT arabic FROM hadith WHERE id=?', (key,)).fetchone()
                 fixture.write(ar + '\t' + line + '\n')
@@ -48,7 +49,7 @@ def main():
         with zipfile.ZipFile(path) as apk:
             for entry in apk.infolist():
                 if ('bukhari' in entry.filename.lower() or entry.filename.endswith('.jsonl')
-                        or (entry.file_size == len(pack) and apk.read(entry) == pack)):
+                        or any(entry.file_size == len(pack) and apk.read(entry) == pack for pack in packs)):
                     raise SystemExit(f'Bundled Hindi pack: {entry.filename}')
         print('PASS no Bukhari Hindi pack in', path.name)
 
