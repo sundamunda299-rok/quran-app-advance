@@ -38,7 +38,9 @@ public final class HadithHindiCheck {
         require(pack.open(first, "") == null);
         require(!HadithHindiPack.supports("H:muslim:open-hadith-data-1515f6cba21e:0:1"));
         require(!HadithHindiPack.supports("H:bukhari:other:0:1"));
-        require(!HadithHindiPack.supports(first + "001"));
+        require(!HadithHindiPack.supports(HadithHindi.PREFIX + "0"));
+        require(!HadithHindiPack.supports(HadithHindi.PREFIX + "01001"));
+        require(!HadithHindiPack.supports(HadithHindi.PREFIX + "2001"));
         if (args.length == 2 && "--download".equals(args[1])) {
             HadithHindiDownload.download(pack);
         } else {
@@ -57,7 +59,7 @@ public final class HadithHindiCheck {
         int count = 0, words = 0, pieces = 0, glosses = 0;
         try (var db = DriverManager.getConnection("jdbc:sqlite:file:app/src/main/assets/hadith.sqlite?mode=ro");
              var query = db.prepareStatement("SELECT arabic FROM hadith WHERE id=?")) {
-            for (int n = 1; n <= 1000; n++) {
+            for (int n = 1; n <= HadithHindiPack.COUNT; n++) {
                 String id = HadithHindi.PREFIX + n;
                 query.setString(1, id);
                 try (var result = query.executeQuery()) {
@@ -123,10 +125,60 @@ public final class HadithHindiCheck {
                         require(row.hindiGroup(eclipse.get(2)).equals(eclipse));
                         require(row.paired(row.source.get(36), true).get(0).read(row.hindi).contains("चाँद"));
                     }
+                    if (n == 1001) {
+                        expect(row, 23, "ग्रहण लगा");
+                        expect(row, 24, "सूरज को");
+                    }
+                    if (n == 1002) {
+                        expect(row, 51, "नहीं");
+                        var eclipse = row.paired(row.source.get(51), true);
+                        require(eclipse.size() == 2 && eclipse.get(0).read(row.hindi).equals("ग्रहण")
+                                && eclipse.get(1).read(row.hindi).equals("लगता"));
+                        require(row.hindiGroup(eclipse.get(1)).equals(eclipse));
+                    }
+                    if (n == 1018) {
+                        // Each occurrence of nineteen links to its own two Arabic words.
+                        for (int index : new int[]{26, 32}) {
+                            var phrase = row.paired(row.source.get(index), true);
+                            require(phrase.size() == 1 && phrase.get(0).read(row.hindi).equals("उन्नीस दिन"));
+                            require(row.paired(phrase.get(0), false).equals(row.source.subList(index, index + 2)));
+                        }
+                    }
+                    if (n == 1043) expect(row, 43, "और इशा को");
+                    if (n == 1362) {
+                        expect(row, 153, "चालीस");
+                        expect(row, 189, "चालीस से");
+                        expect(row, 227, "चालीस");
+                    }
+                    if (n == 1410) {
+                        for (int position : new int[]{36, 40, 44, 48, 52}) expect(row, position, "एक सा");
+                    }
+                    if (n == 1473) expect(row, 60, "सईद को");
+                    if (n == 1524) expect(row, 37, "ज़ुबैर को");
+                    if (n == 1534) {
+                        require(row.meaning(row.paired(row.source.get(139), true)).contains("सफ़ा और मरवा"));
+                        require(row.meaning(row.paired(row.source.get(187), true)).contains("काबा"));
+                    }
+                    if (n == 1607) {
+                        for (int position : new int[]{33, 41, 49}) {
+                            expect(row, position, "नहीं");
+                            expect(row, position + 1, "कोई हरज");
+                        }
+                    }
+                    if (n == 1749) {
+                        expect(row, 49, "मना होगा");
+                        require(row.meaning(row.paired(row.source.get(48), true)).contains("दाख़िल होना मना"));
+                    }
+                    if (n == 2000) {
+                        expect(row, 35, "मुनाबज़ा के सौदे");
+                        expect(row, 51, "मुलामसा के सौदे");
+                        expect(row, 52, "मुलामसा का मतलब है");
+                        expect(row, 55, "न");
+                    }
                 }
             }
         }
-        require(count == 1000 && count == HadithHindiPack.COUNT);
+        require(count == 2000);
         System.out.printf("PASS %d readings, %d Arabic words, %d Hindi fragments, %d glosses%n", count, words, pieces, glosses);
     }
 }

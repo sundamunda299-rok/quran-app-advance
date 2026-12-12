@@ -15,10 +15,10 @@ import java.util.Map;
 
 /** Used only on the serialized Hindi worker. Opening a record is always local. */
 final class HadithHindiPack {
-    static final String REVISION = "98c534da845d0f52b79c607db8cd838a6a1ecaf2";
-    static final String SHA256 = "bcc475c291cb0b1f32bf9b976059d2b26896f7e7ccb4a258a7138be9f2fc49d7";
-    static final int BYTES = 2776543;
-    static final int COUNT = 1000;
+    static final String REVISION = "7cbb2e7a8af25c930a7efe1583fc2e16194dcdd6";
+    static final String SHA256 = "cd77ea20a59bc2211813a830ad563c5e78a910dee9abaabc819a8b68a8cc027e";
+    static final int BYTES = 5483404;
+    static final int COUNT = 2000;
     static final String PATH = "data/hadith/easy-hi/bukhari-v1.jsonl";
 
     private final File file;
