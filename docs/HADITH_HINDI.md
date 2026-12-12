@@ -17,7 +17,8 @@ Long press still selects text for copying.
 
 The original volume covers 1–2,000 in this edition. The existing download for
 that volume still works. A second download covers 2,001–3,000 and links 77,422 Arabic
-words to 80,967 Hindi fragments.
+words to 80,967 Hindi fragments. The 3,001–3,999 download links 85,671 Arabic word
+positions to 90,147 Hindi fragments and includes 6,281 tap explanations.
 The other volumes cover 4,000–7,008. Readings 4,000, 5,000 and 6,000
 are separate downloads so adjacent volumes can be updated independently.
 Numbering can vary across editions. Other records keep their existing Arabic reader.
@@ -26,6 +27,7 @@ Numbering can vary across editions. Other records keep their existing Arabic rea
 | --- | --- |
 | 1–2,000 | [Original volume](../data/hadith/easy-hi/bukhari-v1.jsonl) |
 | 2,001–3,000 | [1,000 readings](../data/hadith/easy-hi/bukhari-v1-2001.jsonl) |
+| 3,001–3,999 | [999 readings](../data/hadith/easy-hi/bukhari-v1-3001.jsonl) |
 | 4,000 | [Single reading](../data/hadith/easy-hi/bukhari-v1-4000.jsonl) |
 | 4,001–4,999 | [999 readings](../data/hadith/easy-hi/bukhari-v1-4001.jsonl) |
 | 5,000 | [Single reading](../data/hadith/easy-hi/bukhari-v1-5000.jsonl) |
@@ -88,6 +90,13 @@ Review the historical insult in 2,529 and the indirect speech in 2,708–2,709 i
 In 2,825 the tap note records an alternative interrogative reading of **هجر**.
 In 2,932 the source explicitly has **أهجر** and the Hindi uses a question.
 
+For 3,001–3,999, review 3,344 especially. The source has **أهل الأرض** at
+positions 71–72, then **أهل النار** at 97–98. The Hindi follows the displayed text
+and flags the difference when the reader taps **الأرض**. The Arabic commentary
+quotes a parallel account with **أهل النار**. Some historical accounts of injury
+and death use indirect speech or summarize details in Hindi, including 3,685–3,686,
+3,749, 3,875, 3,978–3,979 and 3,998. Check these against the Arabic in context.
+
 ## Verification
 
 Build the Android debug variant. Use the same local JAR directory as the host search tests.
@@ -112,11 +121,11 @@ mvn -f "$TEST_DIR/pom.xml" -Dtest=HadithHindiTapTest -Daaris.hadithFixture="$TES
 ```
 
 The fixture test lays out each reading in Android API 35 at 260, 340 or 480 pixels
-in rotation. It checks all three widths for records 2,001–3,000 and 5,000–7,008.
+in rotation. It checks all three widths for records 2,001–4,000 and 5,000–7,008.
 It checks the center of each word against the reader's
 hit test, including wrapped continuations. Full touch events are exercised on a repeated
 word example and on records 1, 358, 1,000, 1,001, 1,002, 1,013, 1,014, 1,017,
-1,018, 1,102, 1,483, 1,607, 2,000 and selected records across 2,001–3,000 and 4,000–7,008.
+1,018, 1,102, 1,483, 1,607, 2,000 and selected records across 2,001–7,008.
 These taps check the selected ranges in both scripts as well as the meaning strip.
 Without the fixture only the example runs.
 
@@ -145,6 +154,13 @@ is the narrator's name and in 2,661 it means charity. The tests check all seven
 repeated replies **जिब्रील** in 2,968, the five mentions of **मैंने नमाज़ पढ़ी** in
 2,982, both **मुझे चादर ओढ़ा दो** requests in 2,999 and both references to
 **दज्जाल** in 3,000, including the last Arabic word.
+
+The 3,001–3,999 checks distinguish seven replies of **हाँ** in 3,598, three
+mentions of **आँसू** in 3,826 and the two routes **कदा** and **कुदा** in 3,944.
+They also check the right and left sides in 3,992 and the reversed order of
+honey and barley in 3,997 and 3,998. To exercise all touches in this range
+including both adjacent records, run with `-Daaris.hadithAllTaps=true`
+and `-Daaris.hadithFirst=3000 -Daaris.hadithLast=4000`.
 
 In 5,565, 5,570, 5,786, 5,916 and 5,922, **أَوَلَمْ** introduces a question.
 The tests distinguish these eight occurrences from the wedding meal instruction
