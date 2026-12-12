@@ -179,12 +179,15 @@ public class HadithHindiTapTest {
         int shards = Integer.getInteger("aaris.hadithShardCount", 1);
         int shard = Integer.getInteger("aaris.hadithShard", 0);
         assertTrue(shards > 0 && shard >= 0 && shard < shards);
+        int first = Integer.getInteger("aaris.hadithFirst", 1);
+        int last = Integer.getInteger("aaris.hadithLast", Integer.MAX_VALUE);
+        assertTrue(first > 0 && last >= first);
         int readings = 0, ar = 0, hi = 0;
         try (var input = Files.newBufferedReader(Path.of(fixture))) {
             for (String line; (line = input.readLine()) != null;) {
                 int tab = line.indexOf('\t');
                 int n = new JSONArray(line.substring(tab + 1)).getInt(0);
-                if (n % shards != shard) continue;
+                if (n < first || n > last || n % shards != shard) continue;
                 readings++;
                 HadithHindi row = new HadithHindi(HadithHindi.PREFIX + n,
                         line.substring(0, tab), line.substring(tab + 1));
@@ -196,13 +199,14 @@ public class HadithHindiTapTest {
                         new ScrollView(context), new Appearance(), false);
                 int[] widths = {260, 340, 480};
                 int firstWidth = n % widths.length;
-                int layouts = n >= 6001 ? widths.length : 1;
+                int layouts = n >= 5000 ? widths.length : 1;
                 for (int i = 0; i < layouts; i++) {
                     int width = widths[(firstWidth + i) % widths.length];
                     measure(source, width);
                     measure(reader.hindi, width);
                     ar += checkWords(n, row, source, reader, source, allTaps);
                     hi += checkWords(n, row, source, reader, reader.hindi, allTaps);
+                    if (n >= 5000 && n <= 6000) checkReviewedTaps(n, row, source, reader, footer);
                     if (n >= 6001) checkFinalVolume(n, row, source, reader, footer);
                 }
                 if (n == 4020) checkTap(row, source, reader, footer, 23, "भिगो");
@@ -384,12 +388,62 @@ public class HadithHindiTapTest {
         int total = 0;
         for (HadithHindiPack.Volume volume : HadithHindiPack.VOLUMES) {
             for (int n = volume.first; n < volume.first + volume.count; n++)
-                if (n % shards == shard) total++;
+                if (n >= first && n <= last && n % shards == shard) total++;
         }
         assertTrue(total > 0);
         assertEquals(total, readings);
         if (allTaps) System.out.printf("Verified %d complete touch selections%n", ar + hi);
         System.out.printf("Checked %d Arabic and %d Hindi word centers in %d readings%n", ar, hi, readings);
+    }
+
+    private static void checkReviewedTaps(int n, HadithHindi row, VoiceArabicText source,
+                                          LinkedHadithHindi reader, TextView footer) {
+        switch (n) {
+            case 5108 -> checkTap(row, source, reader, footer, 41, "तुम ख़रीद लोगे");
+            case 5240 -> checkTap(row, source, reader, footer, 42, "अगर न");
+            case 5347 -> {
+                checkTap(row, source, reader, footer, 43, "जिसमें");
+                checkTap(row, source, reader, footer, 44, "जिसमें");
+            }
+            case 5873 -> {
+                checkTap(row, source, reader, footer, 16, "अगर न");
+                checkTap(row, source, reader, footer, 51, "अगर न");
+            }
+            case 5950 -> checkTap(row, source, reader, footer, 21, "अगर न");
+            case 5180 -> checkTap(row, source, reader, footer, 44, "और पिया करते");
+            case 5253 -> checkTap(row, source, reader, footer, 49, "आपने लोगों को भेजा");
+            case 5293 -> {
+                checkTap(row, source, reader, footer, 49, "जिसे भेजता था");
+                checkTap(row, source, reader, footer, 51, "पर");
+                checkTap(row, source, reader, footer, 76, "ज़रूर");
+            }
+            case 5565 -> checkTap(row, source, reader, footer, 75, "क्या आपने नहीं");
+            case 5570 -> {
+                checkTap(row, source, reader, footer, 50, "क्या आपने नहीं");
+                checkTap(row, source, reader, footer, 55, "क्या तुमने नहीं");
+            }
+            case 5618 -> checkTap(row, source, reader, footer, 32, "वलीमा यानी");
+            case 5786, 5922 -> {
+                checkTap(row, source, reader, footer, 57, "क्या आपने नहीं");
+                if (n == 5922) checkTap(row, source, reader, footer, 62, "क्या तुमने नहीं");
+            }
+            case 5806 -> checkTap(row, source, reader, footer, 65, "क्या नहीं हैं");
+            case 5830, 5890 -> checkTap(row, source, reader, footer, 7, "अपने पिता");
+            case 5907 -> checkTap(row, source, reader, footer, 45, "वलीमा यानी");
+            case 5916 -> {
+                checkTap(row, source, reader, footer, 60, "क्या आपने नहीं");
+                checkTap(row, source, reader, footer, 65, "क्या तुमने नहीं");
+            }
+            case 5931 -> {
+                checkTap(row, source, reader, footer, 27, "ज़रूर");
+                checkTap(row, source, reader, footer, 30, "ज़रूर");
+                checkTap(row, source, reader, footer, 36, "विषम गिनती यानी");
+            }
+            case 6000 -> {
+                checkTap(row, source, reader, footer, 27, "आपने ज़िक्र किया");
+                checkTap(row, source, reader, footer, 28, "एक आदमी का");
+            }
+        }
     }
 
     private static void checkFinalVolume(int n, HadithHindi row, VoiceArabicText source,
